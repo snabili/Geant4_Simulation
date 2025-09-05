@@ -1,0 +1,4 @@
+/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles/fusion.dir
+/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles/fusion-geant4.dir
+/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles/edit_cache.dir
+/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles/rebuild_cache.dir

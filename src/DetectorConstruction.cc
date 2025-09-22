@@ -9,12 +9,18 @@ MyDetectorConstruction::MyDetectorConstruction()
     chamber_radius = 0.5 * m;
     chamber_length = 2.0 * m;
     coil_thickness = 5.0 * cm;
-    foil_thickness = 2.0 * mm;
+    foil_thickness = 7 *cm;
 
-    fusionRadius = 5.0 * cm;
-    fusionLength = 10.0 * cm; // Thin slice near midplane
+    fusionThickness = 3.0 * cm; // is this a good number ???
+    fusionLength = 3.0 * cm; // Thin slice near midplane
+    fusionDiameter = 40.0 * cm;
 
     coreRadius = 5.0 * cm;
+
+    limiterLength = 3.0 * cm; // is this correct ???
+    limiterRadius = 44.0 / 2 * cm;
+    limiterthickness = 1.5 * cm; // is this correct??
+    limiterDistance = 200. *cm; // is this correct??
 	
 	DefineMaterials();
 }
@@ -25,10 +31,10 @@ void MyDetectorConstruction::DefineMaterials()
 {
     G4NistManager* nist = G4NistManager::Instance();
     // Materials
-    vacuum = nist->FindOrBuildMaterial("G4_Galactic");
+    vacuum = nist->FindOrBuildMaterial("G4_Galactic"); // material selected for fusion area and chamber
     steel = nist->FindOrBuildMaterial("G4_STAINLESS-STEEL");
     aluminum = nist->FindOrBuildMaterial("G4_Al");
-                                         
+    tungsten = nist->FindOrBuildMaterial("G4_W"); // for limiter material
 }
 
 G4VPhysicalVolume* MyDetectorConstruction::Construct() {
@@ -42,7 +48,7 @@ G4VPhysicalVolume* MyDetectorConstruction::Construct() {
     cylinderVisAtt->SetForceWireframe(false); // Explicitly disable wireframe
     cylinderVisAtt->SetForceSolid(true);
     solidChamber = new G4Tubs("Chamber", 0, chamber_radius, chamber_length / 2, 0., 360. * deg);
-    logicChamber = new G4LogicalVolume(solidChamber, vacuum, "Chamber");
+    logicChamber = new G4LogicalVolume(solidChamber, vacuum, "Chamber");                                                                                                                                
     new G4PVPlacement(0, G4ThreeVector(), logicChamber, "Chamber", logicWorld, false, 0);
     //logicChamber->SetVisAttributes(cylinderVisAtt);
 
@@ -59,6 +65,17 @@ G4VPhysicalVolume* MyDetectorConstruction::Construct() {
     logicCoil->SetVisAttributes(coilVisAtt);
 
 
+    // // Limiters (2 x steel rings)
+    G4VisAttributes* limiterVisAtt = new G4VisAttributes(G4Colour::White());
+    limiterVisAtt->SetForceWireframe(false); // Explicitly disable wireframe
+    limiterVisAtt->SetForceSolid(true);
+    solidlimiter = new G4Tubs("Limiter", limiterRadius - limiterthickness, limiterRadius + limiterthickness, limiterLength / 2, 0., 360. * deg);
+    logiclimiter = new G4LogicalVolume(solidlimiter, tungsten, "logiclimiter");
+    new G4PVPlacement(0, G4ThreeVector(0, 0, -limiterDistance / 2), logiclimiter, "LimiterLeft", logicWorld, false, 0);
+    new G4PVPlacement(0, G4ThreeVector(0, 0, limiterDistance / 2), logiclimiter, "LimiterRight", logicWorld, false, 1);
+    logiclimiter->SetVisAttributes(limiterVisAtt);
+
+
     // Scoring tube
     G4VisAttributes* foilVisAtt = new G4VisAttributes(G4Colour(0.0, 1.0, 0.0, 0.3));
     foilVisAtt->SetForceWireframe(false); // Explicitly disable wireframe
@@ -73,9 +90,10 @@ G4VPhysicalVolume* MyDetectorConstruction::Construct() {
     G4VisAttributes* fusionVisAtt = new G4VisAttributes(G4Colour::Green());
     fusionVisAtt->SetForceWireframe(false); // Explicitly disable wireframe
     fusionVisAtt->SetForceSolid(true);
-    fusionZoneSolid = new G4Tubs("FusionZone", (chamber_radius - fusionRadius) / 2, (chamber_radius + fusionRadius) / 2, fusionLength / 2, 0., 360. * deg);
+    fusionZoneSolid = new G4Tubs("FusionZone", (fusionDiameter - fusionThickness) / 2, (fusionDiameter + fusionThickness) / 2, fusionLength / 2, 0., 360. * deg);
     fusionZoneLogic = new G4LogicalVolume(fusionZoneSolid, vacuum, "FusionZone");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), fusionZoneLogic, "FusionZone", logicChamber, false, 0);
+    //new G4PVPlacement(0, G4ThreeVector(0, 0, 0), fusionZoneLogic, "FusionZone", logicChamber, false, 0);
+    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), fusionZoneLogic, "FusionZone", logicWorld, false, 0);
     fusionZoneLogic->SetVisAttributes(foilVisAtt);
 
     // Core Zone
@@ -102,87 +120,67 @@ G4VPhysicalVolume* MyDetectorConstruction::Construct() {
     return physWorld;
 }
 
+// void MyDetectorConstruction::ConstructSDandField()
+// {
+//     // Create the magnetic field from the tabulated data file
+//     G4String fieldMapFile = "cmfx_field_map_mm.txt";
+//     G4MagneticField* myField = new MyField(fieldMapFile);
+//     // Get the global field manager and set the field
+//     G4FieldManager* fieldManager = G4TransportationManager::GetTransportationManager()->GetFieldManager();
+//     fieldManager->SetDetectorField(myField);
+//     // Create a chord finder to optimize tracking in the field
+//     fieldManager->CreateChordFinder(myField);
+//     fieldManager->SetDeltaOneStep(1e1 * mm);
+//     fieldManager->SetDeltaIntersection(1e1 * mm); // effective in reducing time to visualize; tried 1e-2
+//     fieldManager->GetChordFinder()->SetDeltaChord(1e1 * mm);
+//     // limit step size in sensitive volume
+//     G4UserLimits* limits = new G4UserLimits(1.1 * mm);
+//     logicChamber->SetUserLimits(limits);
+//     logicChamber->SetFieldManager(fieldManager, true);
+// }
+
+// G4ThreeVector uniformB(0.0, 0.0, 0.3);
+// G4MagneticField* myMagneticField = new UniformedField(uniformB);
+
+// void MyDetectorConstruction::ConstructSDandField()
+// {
+//     G4String fieldMapFile = "cmfx_field_map_mm.txt";
+//     G4MagneticField* myMagneticField = new MyField(fieldMapFile);
+//     G4double E_max = 0.00001 * volt / m; // 4.54 * kilovolt / cm;
+//     G4double r_max = 190.0 * mm;
+//     auto* combinedField = new CMFXCombinedField(myMagneticField, E_max, r_max);
+//     auto* equation = new G4EqMagElectricField(combinedField);
+//     auto* stepper = new G4ClassicalRK4(equation);
+//     G4double minStep = 0.01 * mm;
+//     auto* driver = new G4MagInt_Driver(minStep, stepper, stepper->IntegratorOrder());
+//     auto* chordFinder = new G4ChordFinder(driver);
+//     auto* fieldManager = G4TransportationManager::GetTransportationManager()->GetFieldManager();
+//     fieldManager->SetDetectorField(combinedField);
+//     fieldManager->SetChordFinder(chordFinder);
+//     chordFinder->SetDeltaChord(minStep);
+//     fieldManager->SetDeltaOneStep(1e-0 * mm);
+//     fieldManager->SetDeltaIntersection(1e-0 * mm);
+//     G4UserLimits* limits = new G4UserLimits(10. * mm);
+//     logicChamber->SetUserLimits(limits);
+//     logicChamber->SetFieldManager(fieldManager, true);
+// }
+
 void MyDetectorConstruction::ConstructSDandField()
 {
-    // Sensitive detector setup
-    MySensitiveDetector *sensDet = new MySensitiveDetector("SensitiveDetector");
-    //G4SDManager::GetSDManager()->AddNewDetector(sensDet);
-    G4SDManager* sdManager = G4SDManager::GetSDMpointer();
-    sdManager->AddNewDetector(sensDet);
-    logicFoil->SetSensitiveDetector(sensDet);
+    G4double E0 = 4.0 * kilovolt / cm;
+    G4double r_max = 190.0 * mm;
+    G4double B0 = 0.3 * tesla;
+    G4double mirror_ratio = 9.0;
+    G4double L = 1000.0 * mm;
 
-    // // ONLY Axial + Radial Magnetic field
-    G4double B0 = 5.0 * tesla;
-    G4double mirrorRatio = 1.0;
-    G4double Lz = 1.0 * m;
-    G4double R0 = 0.5 * m;
-    //auto* magField = new MirrorMagneticField(B0, mirrorRatio, Lz, R0);
-    magField = new MirrorMagneticField(B0, mirrorRatio, Lz, R0);
-    G4FieldManager* fieldManager = G4TransportationManager::GetTransportationManager()->GetFieldManager();
-    fieldManager->SetDetectorField(magField);
-    fieldManager->CreateChordFinder(magField);
-    G4TransportationManager::GetTransportationManager()->SetFieldManager(fieldManager);
+    auto* compositeField = new CompositeField(E0, r_max, B0, mirror_ratio, L);
+    auto* equation = new G4EqMagElectricField(compositeField);
+    auto* stepper = new G4ClassicalRK4(equation);
+    auto* driver = new G4MagInt_Driver(0.01 * mm, stepper, stepper->IntegratorOrder());
+    auto* chordFinder = new G4ChordFinder(driver);
+
+    auto* fieldManager = G4TransportationManager::GetTransportationManager()->GetFieldManager();
+    fieldManager->SetDetectorField(compositeField);
+    fieldManager->SetChordFinder(chordFinder);
     logicChamber->SetFieldManager(fieldManager, true);
-
-    // // ONLY Axial Magnetic field:
-    // G4double B0 = 5.0 * tesla;
-    // G4double mirrorRatio = 1.0; // original value used: mirrorRatio = 0.5
-    // G4double Lz = 1.0 * m;
-    // magField = new MirrorMagneticField(B0, mirrorRatio, Lz);
-    // G4FieldManager* fieldManager = G4TransportationManager::GetTransportationManager()->GetFieldManager();
-    // fieldManager->SetDetectorField(magField);
-    // fieldManager->CreateChordFinder(magField);
-    // G4TransportationManager::GetTransportationManager()->SetFieldManager(fieldManager);
-    // logicChamber->SetFieldManager(fieldManager, true);
-
-
-    // // // ONLY Radial Electric field:
-    // G4ThreeVector eFieldVector(1000.0 * volt/cm, 0.0, 0.0); // adjust direction and strength
-    // auto* eleField = new G4UniformElectricField(eFieldVector);
-    // G4FieldManager* fieldManager = G4TransportationManager::GetTransportationManager()->GetFieldManager();
-    // fieldManager->SetDetectorField(eleField);
-    // fieldManager->CreateChordFinder(eleField);
-    // G4TransportationManager::GetTransportationManager()->SetFieldManager(fieldManager);
-    // logicChamber->SetFieldManager(fieldManager, true);
-
-
-    // // Electric+Magnetic fields
-    // G4ThreeVector eFieldVector(1000.0 * volt/cm, 0.0, 0.0); // adjust direction and strength
-    // G4ThreeVector bFieldVector(0.0, 0.0, 5.0 * tesla);
-    // // Combine E and B vector fields
-    // auto* combinedField = new CMFXField(eFieldVector, bFieldVector);
-    // auto* equation = new G4EqMagElectricField(combinedField);
-    // // Integrator and chord finder: 
-    // // Numerically solve the equation of motion for charged particles
-    // //throught the electric and magnetic fields
-    // auto* stepper = new G4ClassicalRK4(equation);
-    // G4double minStep = 1e-2 * mm;
-    // auto* driver = new G4MagInt_Driver(minStep, stepper, stepper->GetNumberOfVariables());
-    // auto* chordFinder = new G4ChordFinder(driver);
-    // // Field manager
-    // auto* fieldManager = new G4FieldManager(combinedField, chordFinder); // eField used for propagation
-    // //fusionZoneLogic->SetFieldManager(fieldManager, true);
-    // logicChamber->SetFieldManager(fieldManager, true);
-
-    
-    // // Magnetic (axial + radial) + Electric Fields
-    // G4double B0 = 5.0 * tesla;
-    // G4double mirrorRatio = 1.0;
-    // G4double Lz = 1.0 * m;
-    // G4double R0 = 0.5 * m;
-    // //auto* magField = new MirrorMagneticField(B0, mirrorRatio, Lz, R0);
-    // magField = new MirrorMagneticField(B0, mirrorRatio, Lz, R0);
-
-    // G4ThreeVector eFieldVector(10000.0 * volt/cm, 0.0, 0.0); // magnitude only
-    // //auto* combinedField = new CMFXField(eFieldVector, magField);
-    // auto* combinedField = new CMFXField(eFieldVector, static_cast<MirrorMagneticField*>(magField));
-
-    // auto* equation = new G4EqMagElectricField(combinedField);
-    // auto* stepper = new G4ClassicalRK4(equation);
-    // G4double minStep = 1e-2 * mm;
-    // auto* driver = new G4MagInt_Driver(minStep, stepper, stepper->GetNumberOfVariables());
-    // auto* chordFinder = new G4ChordFinder(driver);
-    // auto* fieldManager = new G4FieldManager(combinedField, chordFinder);
-
-    // logicChamber->SetFieldManager(fieldManager, true);
 }

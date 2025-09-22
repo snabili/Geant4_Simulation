@@ -1,3 +1,94 @@
-# Geant4_Simulation
-Geant4 simulation of detector
-# Geant4_Simulation
+Geant4 simulation of centrifuge mirrot fusion experiment (CMFX)
+
+# General Information
+## Apple Developer
+Follow this link to install [GEANT4](https://geant4-dna.in2p3.fr/styled-6/styled-12/index.html). Neccessary packages to run the simulation on macos: qt, root, cmake. Preferably install the packages with homebrew.
+
+## CMFX GEANT4 Simulation
+To pull the project:
+
+```bash git clone https://github.com/snabili/Geant4_Simulation.git ``` 
+
+The repository structure is structured as:
+```
+├── build
+│   ├── cmake_install.cmake
+│   ├── CMakeCache.txt
+│   ├── CMakeFiles
+│   ├── fusion
+│   └── Makefile
+├── CMakeLists.txt
+├── fusion.cc
+├── include
+│   ├── action.hh
+│   ├── cmfx_magfield.hh
+│   ├── CMFXCombinedField.hh
+│   ├── cmfxfield.hh
+│   ├── CompositeField.hh
+│   ├── construction.hh
+│   ├── detector.hh
+│   ├── elefield.hh
+│   ├── event.hh
+│   ├── generator.hh
+│   ├── magfield.hh
+│   ├── mirrormagfield.hh
+│   ├── MyField.hh
+│   ├── physics.hh
+│   ├── run.hh
+│   ├── ScoringSD.hh
+│   ├── stepping.hh
+│   ├── TabulatedMagneticField.hh
+│   ├── trackingaction.hh
+│   ├── trajectory.hh
+│   └── UniformedField.hh
+├── macro
+│   ├── det.mac
+│   ├── fusion.mac
+│   ├── run.mac
+│   ├── scandet.mac
+│   └── vis.mac
+├── plots
+│   ├── BField_divergence.pdf
+│   ├── BField_vs_axial.pdf
+│   ├── BField_vs_radial.pdf
+│   ├── eventdisplay
+│   ├── magfield_3dplot.pdf
+│   ├── magfield_heatmap.pdf
+│   ├── magfield_vs_r.pdf
+│   └── magfield_vs_z.pdf
+├── README.md
+├── src
+│   ├── action.cc
+│   ├── cmfx_magfield.cc
+│   ├── CMFXCombinedField.cc
+│   ├── cmfxfield.cc
+│   ├── CompositeField.cc
+│   ├── detector.cc
+│   ├── DetectorConstruction.cc
+│   ├── elefield.cc
+│   ├── event.cc
+│   ├── generator.cc
+│   ├── magfield.cc
+│   ├── mirrormagfield.cc
+│   ├── MyField.cc
+│   ├── physics.cc
+│   ├── run.cc
+│   ├── ScoringSD.cc
+│   ├── steppingaction.cc
+│   ├── TabulatedMagneticField.cc
+│   ├── trackingaction.cc
+│   ├── trajectory.cc
+│   └── UniformedField.cc
+└── tabulated_field.txt
+```
+
+To build the simulation:
+
+```
+cd build
+cmake
+```
+
+To compile the area do: ```make -jN``` based on the number of cores ```N=2 to 4```
+### Event Display
+To make the event display in ```build``` directory run ```./fusion```.

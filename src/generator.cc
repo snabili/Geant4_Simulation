@@ -18,10 +18,11 @@ G4ThreeVector RandomPositionInPlasma()
 {
     const G4double pi = 3.141592653589793;
     
-    // Define ring parameters
-    G4double innerRadius = 20.0 * cm;
-    G4double outerRadius = 30.0 * cm;
-    G4double length = 10.0 * cm; // axial extent along z
+    // Define fusion ring parameters
+    G4double innerRadius = 18.5 * cm;
+    G4double outerRadius = 21.5 * cm;
+    G4double length = 1.5 * cm; // axial extent along z
+
 
     // Sample radius uniformly in area (not linearly)
     G4double r = std::sqrt(G4UniformRand() * (outerRadius * outerRadius - innerRadius * innerRadius) + innerRadius * innerRadius);
@@ -51,23 +52,23 @@ void MyPrimaryGenerator::GeneratePrimaries(G4Event* anEvent)
     G4ParticleDefinition* deuteron = G4IonTable::GetIonTable()->GetIon(1, 2, 0.0);
     G4ParticleDefinition* triton   = G4IonTable::GetIonTable()->GetIon(1, 3, 0.0);
 
-    for (int i = 0; i < 10; ++i) {
-        // randomize position and direction of D & T
+    for (int i = 0; i < 5; ++i) {
+        // randomize position and direction of D & D
         G4ThreeVector position = RandomPositionInPlasma();
         G4ThreeVector dir1 = RandomDirection();
         G4ThreeVector dir2 = -dir1;
-        // Inject deuteron
+        // Inject 1st deuteron
         fParticleGun->SetParticleDefinition(deuteron);
         fParticleGun->SetParticlePosition(position);
         fParticleGun->SetParticleMomentumDirection(dir1);
-        fParticleGun->SetParticleEnergy(1 * keV); // original value was 10 keV
+        fParticleGun->SetParticleEnergy(2 * keV); // original value was 10 keV
         fParticleGun->GeneratePrimaryVertex(anEvent);
 
-        // Inject triton
+        // Inject 2nd deuteron
         fParticleGun->SetParticleDefinition(deuteron); // original value was triton
         fParticleGun->SetParticlePosition(position);
         fParticleGun->SetParticleMomentumDirection(dir2);
-        fParticleGun->SetParticleEnergy(1 * keV); // original value was 10 keV
+        fParticleGun->SetParticleEnergy(2 * keV); // original value was 10 keV
         fParticleGun->GeneratePrimaryVertex(anEvent);
     }
 }

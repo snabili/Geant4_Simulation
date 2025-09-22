@@ -15,6 +15,7 @@ void MyEventAction::BeginOfEventAction(const G4Event* event)
 	tritons.clear();
 	fTotalNeutronEnergy = 0.0; // Reset for each event
 	fNeutronCount = 0;
+	G4cout << "START" << G4endl;
 
 	// G4VVisManager* visManager = G4VisManager::GetConcreteInstance();
 
@@ -51,9 +52,9 @@ void MyEventAction::EndOfEventAction(const G4Event* event)
 	G4AnalysisManager *man = G4AnalysisManager::Instance();
 	man->FillNtupleDColumn(2,0,fEdep);
 	man->AddNtupleRow(2);
-	#ifndef G4MULTITHREADED
-		G4cout << "Neutrons produced: " << fNeutronCount << G4endl;
-	#endif
+	// #ifndef G4MULTITHREADED
+	// 	G4cout << "Neutrons produced: " << fNeutronCount << G4endl;
+	// #endif
 	auto analysisManager = G4AnalysisManager::Instance();
   	analysisManager->FillNtupleIColumn(4, 0, event->GetEventID());
   	analysisManager->FillNtupleDColumn(4, 1, fTotalNeutronEnergy);

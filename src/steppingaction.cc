@@ -52,6 +52,11 @@ void MySteppingAction::UserSteppingAction(const G4Step* step)
     const MyDetectorConstruction* detectorConstruction =
         static_cast<const MyDetectorConstruction*>(G4RunManager::GetRunManager()->GetUserDetectorConstruction());
 
+    /*G4cout << "Track at (" << track->GetPosition().x()
+       << ", " << track->GetPosition().y()
+       << ", " << track->GetPosition().z() << ")" << G4endl;*/
+
+
     G4LogicalVolume* fFusionVolume = detectorConstruction->GetFusionVolume();
     G4LogicalVolume* fScoringVolume = detectorConstruction->GetScoringVolume();
 

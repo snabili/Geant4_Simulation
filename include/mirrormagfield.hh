@@ -6,7 +6,8 @@
 class MirrorMagneticField : public G4MagneticField
 {
 public:
-    MirrorMagneticField(G4double B0, G4double mirrorRatio, G4double Lz, G4double R0);
+    MirrorMagneticField(G4double B0, G4double mirrorRatio, G4double Lz);
+    //MirrorMagneticField(G4double B0, G4double mirrorRatio, G4double Lz, G4double R0);
     virtual ~MirrorMagneticField() {}
 
     virtual void GetFieldValue(const G4double point[4], G4double* field) const override;

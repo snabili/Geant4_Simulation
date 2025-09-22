@@ -24,7 +24,7 @@ MyRunAction::MyRunAction()
 	man->CreateNtupleDColumn("fEdep");
 	man->FinishNtuple(2);
 
-	// 🔥 Fusion heatmap histogram (XY plane)
+	// Fusion heatmap histogram (XY plane)
     man->CreateH2("FusionMap", "Fusion Position XY", 100, -7.0, 7.0, 100, -7.0, 7.0);
 
 	man->CreateNtuple("NeutronHits", "Neutron Hit Data");

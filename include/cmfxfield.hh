@@ -40,6 +40,7 @@ public:
     ~CMFXField() override = default;
 
     void GetFieldValue(const G4double point[4], G4double* field) const override;
+    //void GetFieldValue(const G4double point[4], G4double field[4]) const;
     G4bool DoesFieldChangeEnergy() const override;
 
 private:

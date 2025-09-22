@@ -91,4 +91,8 @@ cmake
 
 To compile the area do: ```make -jN``` based on the number of cores ```N=2 to 4```
 ### Event Display
-To make the event display in ```build``` directory run ```./fusion```.
+To make the event display in ```build``` directory run ```./fusion```. An example plot of event display with 100 Deuterium-Deuterium with ONLY Axial MAGNETIC FIELD:
+
+
+<img src="plots/eventdisplay/DD10Evt100Int_MagAxialRadial_3Dview.png" width="500">
+

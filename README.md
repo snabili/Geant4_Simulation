@@ -1,6 +1,7 @@
 Geant4 simulation of centrifuge mirrot fusion experiment (CMFX)
 
 # General Information
+General idea of this simulation is explained in CMFX.pdf
 ## Apple Developer
 Follow this link to install [GEANT4](https://geant4-dna.in2p3.fr/styled-6/styled-12/index.html). Neccessary packages to run the simulation on macos: qt, root, cmake. Preferably install the packages with homebrew.
 

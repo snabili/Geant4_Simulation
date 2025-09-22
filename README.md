@@ -49,14 +49,8 @@ The repository structure is structured as:
 │   ├── scandet.mac
 │   └── vis.mac
 ├── plots
-│   ├── BField_divergence.pdf
-│   ├── BField_vs_axial.pdf
-│   ├── BField_vs_radial.pdf
 │   ├── eventdisplay
-│   ├── magfield_3dplot.pdf
-│   ├── magfield_heatmap.pdf
-│   ├── magfield_vs_r.pdf
-│   └── magfield_vs_z.pdf
+│   └── magfield_3dplot.pdf
 ├── README.md
 ├── src
 │   ├── action.cc

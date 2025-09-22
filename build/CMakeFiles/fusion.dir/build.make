@@ -86,10 +86,38 @@ CMakeFiles/fusion.dir/fusion.cc.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/fusion.dir/fusion.cc.s"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/saranabili/Desktop/jobHunts/fusion-geant4/fusion.cc -o CMakeFiles/fusion.dir/fusion.cc.s
 
+CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.o: CMakeFiles/fusion.dir/flags.make
+CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/CMFXCombinedField.cc
+CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.o -MF CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.o.d -o CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/CMFXCombinedField.cc
+
+CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.i"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/CMFXCombinedField.cc > CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.i
+
+CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.s"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/CMFXCombinedField.cc -o CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.s
+
+CMakeFiles/fusion.dir/src/CompositeField.cc.o: CMakeFiles/fusion.dir/flags.make
+CMakeFiles/fusion.dir/src/CompositeField.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/CompositeField.cc
+CMakeFiles/fusion.dir/src/CompositeField.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/fusion.dir/src/CompositeField.cc.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/CompositeField.cc.o -MF CMakeFiles/fusion.dir/src/CompositeField.cc.o.d -o CMakeFiles/fusion.dir/src/CompositeField.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/CompositeField.cc
+
+CMakeFiles/fusion.dir/src/CompositeField.cc.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/fusion.dir/src/CompositeField.cc.i"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/CompositeField.cc > CMakeFiles/fusion.dir/src/CompositeField.cc.i
+
+CMakeFiles/fusion.dir/src/CompositeField.cc.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/fusion.dir/src/CompositeField.cc.s"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/CompositeField.cc -o CMakeFiles/fusion.dir/src/CompositeField.cc.s
+
 CMakeFiles/fusion.dir/src/DetectorConstruction.cc.o: CMakeFiles/fusion.dir/flags.make
 CMakeFiles/fusion.dir/src/DetectorConstruction.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/DetectorConstruction.cc
 CMakeFiles/fusion.dir/src/DetectorConstruction.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/fusion.dir/src/DetectorConstruction.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/fusion.dir/src/DetectorConstruction.cc.o"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/DetectorConstruction.cc.o -MF CMakeFiles/fusion.dir/src/DetectorConstruction.cc.o.d -o CMakeFiles/fusion.dir/src/DetectorConstruction.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/DetectorConstruction.cc
 
 CMakeFiles/fusion.dir/src/DetectorConstruction.cc.i: cmake_force
@@ -100,10 +128,24 @@ CMakeFiles/fusion.dir/src/DetectorConstruction.cc.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/fusion.dir/src/DetectorConstruction.cc.s"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/DetectorConstruction.cc -o CMakeFiles/fusion.dir/src/DetectorConstruction.cc.s
 
+CMakeFiles/fusion.dir/src/MyField.cc.o: CMakeFiles/fusion.dir/flags.make
+CMakeFiles/fusion.dir/src/MyField.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/MyField.cc
+CMakeFiles/fusion.dir/src/MyField.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/fusion.dir/src/MyField.cc.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/MyField.cc.o -MF CMakeFiles/fusion.dir/src/MyField.cc.o.d -o CMakeFiles/fusion.dir/src/MyField.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/MyField.cc
+
+CMakeFiles/fusion.dir/src/MyField.cc.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/fusion.dir/src/MyField.cc.i"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/MyField.cc > CMakeFiles/fusion.dir/src/MyField.cc.i
+
+CMakeFiles/fusion.dir/src/MyField.cc.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/fusion.dir/src/MyField.cc.s"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/MyField.cc -o CMakeFiles/fusion.dir/src/MyField.cc.s
+
 CMakeFiles/fusion.dir/src/ScoringSD.cc.o: CMakeFiles/fusion.dir/flags.make
 CMakeFiles/fusion.dir/src/ScoringSD.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/ScoringSD.cc
 CMakeFiles/fusion.dir/src/ScoringSD.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/fusion.dir/src/ScoringSD.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/fusion.dir/src/ScoringSD.cc.o"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/ScoringSD.cc.o -MF CMakeFiles/fusion.dir/src/ScoringSD.cc.o.d -o CMakeFiles/fusion.dir/src/ScoringSD.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/ScoringSD.cc
 
 CMakeFiles/fusion.dir/src/ScoringSD.cc.i: cmake_force
@@ -114,10 +156,38 @@ CMakeFiles/fusion.dir/src/ScoringSD.cc.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/fusion.dir/src/ScoringSD.cc.s"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/ScoringSD.cc -o CMakeFiles/fusion.dir/src/ScoringSD.cc.s
 
+CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.o: CMakeFiles/fusion.dir/flags.make
+CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/TabulatedMagneticField.cc
+CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.o -MF CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.o.d -o CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/TabulatedMagneticField.cc
+
+CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.i"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/TabulatedMagneticField.cc > CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.i
+
+CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.s"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/TabulatedMagneticField.cc -o CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.s
+
+CMakeFiles/fusion.dir/src/UniformedField.cc.o: CMakeFiles/fusion.dir/flags.make
+CMakeFiles/fusion.dir/src/UniformedField.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/UniformedField.cc
+CMakeFiles/fusion.dir/src/UniformedField.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/fusion.dir/src/UniformedField.cc.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/UniformedField.cc.o -MF CMakeFiles/fusion.dir/src/UniformedField.cc.o.d -o CMakeFiles/fusion.dir/src/UniformedField.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/UniformedField.cc
+
+CMakeFiles/fusion.dir/src/UniformedField.cc.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/fusion.dir/src/UniformedField.cc.i"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/UniformedField.cc > CMakeFiles/fusion.dir/src/UniformedField.cc.i
+
+CMakeFiles/fusion.dir/src/UniformedField.cc.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/fusion.dir/src/UniformedField.cc.s"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/UniformedField.cc -o CMakeFiles/fusion.dir/src/UniformedField.cc.s
+
 CMakeFiles/fusion.dir/src/action.cc.o: CMakeFiles/fusion.dir/flags.make
 CMakeFiles/fusion.dir/src/action.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/action.cc
 CMakeFiles/fusion.dir/src/action.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/fusion.dir/src/action.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/fusion.dir/src/action.cc.o"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/action.cc.o -MF CMakeFiles/fusion.dir/src/action.cc.o.d -o CMakeFiles/fusion.dir/src/action.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/action.cc
 
 CMakeFiles/fusion.dir/src/action.cc.i: cmake_force
@@ -128,10 +198,24 @@ CMakeFiles/fusion.dir/src/action.cc.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/fusion.dir/src/action.cc.s"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/action.cc -o CMakeFiles/fusion.dir/src/action.cc.s
 
+CMakeFiles/fusion.dir/src/cmfx_magfield.cc.o: CMakeFiles/fusion.dir/flags.make
+CMakeFiles/fusion.dir/src/cmfx_magfield.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/cmfx_magfield.cc
+CMakeFiles/fusion.dir/src/cmfx_magfield.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/fusion.dir/src/cmfx_magfield.cc.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/cmfx_magfield.cc.o -MF CMakeFiles/fusion.dir/src/cmfx_magfield.cc.o.d -o CMakeFiles/fusion.dir/src/cmfx_magfield.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/cmfx_magfield.cc
+
+CMakeFiles/fusion.dir/src/cmfx_magfield.cc.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/fusion.dir/src/cmfx_magfield.cc.i"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/cmfx_magfield.cc > CMakeFiles/fusion.dir/src/cmfx_magfield.cc.i
+
+CMakeFiles/fusion.dir/src/cmfx_magfield.cc.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/fusion.dir/src/cmfx_magfield.cc.s"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/cmfx_magfield.cc -o CMakeFiles/fusion.dir/src/cmfx_magfield.cc.s
+
 CMakeFiles/fusion.dir/src/cmfxfield.cc.o: CMakeFiles/fusion.dir/flags.make
 CMakeFiles/fusion.dir/src/cmfxfield.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/cmfxfield.cc
 CMakeFiles/fusion.dir/src/cmfxfield.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/fusion.dir/src/cmfxfield.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/fusion.dir/src/cmfxfield.cc.o"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/cmfxfield.cc.o -MF CMakeFiles/fusion.dir/src/cmfxfield.cc.o.d -o CMakeFiles/fusion.dir/src/cmfxfield.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/cmfxfield.cc
 
 CMakeFiles/fusion.dir/src/cmfxfield.cc.i: cmake_force
@@ -145,7 +229,7 @@ CMakeFiles/fusion.dir/src/cmfxfield.cc.s: cmake_force
 CMakeFiles/fusion.dir/src/detector.cc.o: CMakeFiles/fusion.dir/flags.make
 CMakeFiles/fusion.dir/src/detector.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/detector.cc
 CMakeFiles/fusion.dir/src/detector.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/fusion.dir/src/detector.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/fusion.dir/src/detector.cc.o"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/detector.cc.o -MF CMakeFiles/fusion.dir/src/detector.cc.o.d -o CMakeFiles/fusion.dir/src/detector.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/detector.cc
 
 CMakeFiles/fusion.dir/src/detector.cc.i: cmake_force
@@ -156,10 +240,24 @@ CMakeFiles/fusion.dir/src/detector.cc.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/fusion.dir/src/detector.cc.s"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/detector.cc -o CMakeFiles/fusion.dir/src/detector.cc.s
 
+CMakeFiles/fusion.dir/src/elefield.cc.o: CMakeFiles/fusion.dir/flags.make
+CMakeFiles/fusion.dir/src/elefield.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/elefield.cc
+CMakeFiles/fusion.dir/src/elefield.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/fusion.dir/src/elefield.cc.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/elefield.cc.o -MF CMakeFiles/fusion.dir/src/elefield.cc.o.d -o CMakeFiles/fusion.dir/src/elefield.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/elefield.cc
+
+CMakeFiles/fusion.dir/src/elefield.cc.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/fusion.dir/src/elefield.cc.i"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/elefield.cc > CMakeFiles/fusion.dir/src/elefield.cc.i
+
+CMakeFiles/fusion.dir/src/elefield.cc.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/fusion.dir/src/elefield.cc.s"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/elefield.cc -o CMakeFiles/fusion.dir/src/elefield.cc.s
+
 CMakeFiles/fusion.dir/src/event.cc.o: CMakeFiles/fusion.dir/flags.make
 CMakeFiles/fusion.dir/src/event.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/event.cc
 CMakeFiles/fusion.dir/src/event.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/fusion.dir/src/event.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/fusion.dir/src/event.cc.o"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/event.cc.o -MF CMakeFiles/fusion.dir/src/event.cc.o.d -o CMakeFiles/fusion.dir/src/event.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/event.cc
 
 CMakeFiles/fusion.dir/src/event.cc.i: cmake_force
@@ -173,7 +271,7 @@ CMakeFiles/fusion.dir/src/event.cc.s: cmake_force
 CMakeFiles/fusion.dir/src/generator.cc.o: CMakeFiles/fusion.dir/flags.make
 CMakeFiles/fusion.dir/src/generator.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/generator.cc
 CMakeFiles/fusion.dir/src/generator.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/fusion.dir/src/generator.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/fusion.dir/src/generator.cc.o"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/generator.cc.o -MF CMakeFiles/fusion.dir/src/generator.cc.o.d -o CMakeFiles/fusion.dir/src/generator.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/generator.cc
 
 CMakeFiles/fusion.dir/src/generator.cc.i: cmake_force
@@ -187,7 +285,7 @@ CMakeFiles/fusion.dir/src/generator.cc.s: cmake_force
 CMakeFiles/fusion.dir/src/magfield.cc.o: CMakeFiles/fusion.dir/flags.make
 CMakeFiles/fusion.dir/src/magfield.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/magfield.cc
 CMakeFiles/fusion.dir/src/magfield.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/fusion.dir/src/magfield.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/fusion.dir/src/magfield.cc.o"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/magfield.cc.o -MF CMakeFiles/fusion.dir/src/magfield.cc.o.d -o CMakeFiles/fusion.dir/src/magfield.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/magfield.cc
 
 CMakeFiles/fusion.dir/src/magfield.cc.i: cmake_force
@@ -201,7 +299,7 @@ CMakeFiles/fusion.dir/src/magfield.cc.s: cmake_force
 CMakeFiles/fusion.dir/src/mirrormagfield.cc.o: CMakeFiles/fusion.dir/flags.make
 CMakeFiles/fusion.dir/src/mirrormagfield.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/mirrormagfield.cc
 CMakeFiles/fusion.dir/src/mirrormagfield.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/fusion.dir/src/mirrormagfield.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/fusion.dir/src/mirrormagfield.cc.o"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/mirrormagfield.cc.o -MF CMakeFiles/fusion.dir/src/mirrormagfield.cc.o.d -o CMakeFiles/fusion.dir/src/mirrormagfield.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/mirrormagfield.cc
 
 CMakeFiles/fusion.dir/src/mirrormagfield.cc.i: cmake_force
@@ -215,7 +313,7 @@ CMakeFiles/fusion.dir/src/mirrormagfield.cc.s: cmake_force
 CMakeFiles/fusion.dir/src/physics.cc.o: CMakeFiles/fusion.dir/flags.make
 CMakeFiles/fusion.dir/src/physics.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/physics.cc
 CMakeFiles/fusion.dir/src/physics.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/fusion.dir/src/physics.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/fusion.dir/src/physics.cc.o"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/physics.cc.o -MF CMakeFiles/fusion.dir/src/physics.cc.o.d -o CMakeFiles/fusion.dir/src/physics.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/physics.cc
 
 CMakeFiles/fusion.dir/src/physics.cc.i: cmake_force
@@ -229,7 +327,7 @@ CMakeFiles/fusion.dir/src/physics.cc.s: cmake_force
 CMakeFiles/fusion.dir/src/run.cc.o: CMakeFiles/fusion.dir/flags.make
 CMakeFiles/fusion.dir/src/run.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/run.cc
 CMakeFiles/fusion.dir/src/run.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/fusion.dir/src/run.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/fusion.dir/src/run.cc.o"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/run.cc.o -MF CMakeFiles/fusion.dir/src/run.cc.o.d -o CMakeFiles/fusion.dir/src/run.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/run.cc
 
 CMakeFiles/fusion.dir/src/run.cc.i: cmake_force
@@ -243,7 +341,7 @@ CMakeFiles/fusion.dir/src/run.cc.s: cmake_force
 CMakeFiles/fusion.dir/src/steppingaction.cc.o: CMakeFiles/fusion.dir/flags.make
 CMakeFiles/fusion.dir/src/steppingaction.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/steppingaction.cc
 CMakeFiles/fusion.dir/src/steppingaction.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/fusion.dir/src/steppingaction.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/fusion.dir/src/steppingaction.cc.o"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/steppingaction.cc.o -MF CMakeFiles/fusion.dir/src/steppingaction.cc.o.d -o CMakeFiles/fusion.dir/src/steppingaction.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/steppingaction.cc
 
 CMakeFiles/fusion.dir/src/steppingaction.cc.i: cmake_force
@@ -257,7 +355,7 @@ CMakeFiles/fusion.dir/src/steppingaction.cc.s: cmake_force
 CMakeFiles/fusion.dir/src/trackingaction.cc.o: CMakeFiles/fusion.dir/flags.make
 CMakeFiles/fusion.dir/src/trackingaction.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/trackingaction.cc
 CMakeFiles/fusion.dir/src/trackingaction.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/fusion.dir/src/trackingaction.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/fusion.dir/src/trackingaction.cc.o"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/trackingaction.cc.o -MF CMakeFiles/fusion.dir/src/trackingaction.cc.o.d -o CMakeFiles/fusion.dir/src/trackingaction.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/trackingaction.cc
 
 CMakeFiles/fusion.dir/src/trackingaction.cc.i: cmake_force
@@ -271,7 +369,7 @@ CMakeFiles/fusion.dir/src/trackingaction.cc.s: cmake_force
 CMakeFiles/fusion.dir/src/trajectory.cc.o: CMakeFiles/fusion.dir/flags.make
 CMakeFiles/fusion.dir/src/trajectory.cc.o: /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/trajectory.cc
 CMakeFiles/fusion.dir/src/trajectory.cc.o: CMakeFiles/fusion.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/fusion.dir/src/trajectory.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/fusion.dir/src/trajectory.cc.o"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/fusion.dir/src/trajectory.cc.o -MF CMakeFiles/fusion.dir/src/trajectory.cc.o.d -o CMakeFiles/fusion.dir/src/trajectory.cc.o -c /Users/saranabili/Desktop/jobHunts/fusion-geant4/src/trajectory.cc
 
 CMakeFiles/fusion.dir/src/trajectory.cc.i: cmake_force
@@ -285,11 +383,18 @@ CMakeFiles/fusion.dir/src/trajectory.cc.s: cmake_force
 # Object files for target fusion
 fusion_OBJECTS = \
 "CMakeFiles/fusion.dir/fusion.cc.o" \
+"CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.o" \
+"CMakeFiles/fusion.dir/src/CompositeField.cc.o" \
 "CMakeFiles/fusion.dir/src/DetectorConstruction.cc.o" \
+"CMakeFiles/fusion.dir/src/MyField.cc.o" \
 "CMakeFiles/fusion.dir/src/ScoringSD.cc.o" \
+"CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.o" \
+"CMakeFiles/fusion.dir/src/UniformedField.cc.o" \
 "CMakeFiles/fusion.dir/src/action.cc.o" \
+"CMakeFiles/fusion.dir/src/cmfx_magfield.cc.o" \
 "CMakeFiles/fusion.dir/src/cmfxfield.cc.o" \
 "CMakeFiles/fusion.dir/src/detector.cc.o" \
+"CMakeFiles/fusion.dir/src/elefield.cc.o" \
 "CMakeFiles/fusion.dir/src/event.cc.o" \
 "CMakeFiles/fusion.dir/src/generator.cc.o" \
 "CMakeFiles/fusion.dir/src/magfield.cc.o" \
@@ -304,11 +409,18 @@ fusion_OBJECTS = \
 fusion_EXTERNAL_OBJECTS =
 
 fusion: CMakeFiles/fusion.dir/fusion.cc.o
+fusion: CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.o
+fusion: CMakeFiles/fusion.dir/src/CompositeField.cc.o
 fusion: CMakeFiles/fusion.dir/src/DetectorConstruction.cc.o
+fusion: CMakeFiles/fusion.dir/src/MyField.cc.o
 fusion: CMakeFiles/fusion.dir/src/ScoringSD.cc.o
+fusion: CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.o
+fusion: CMakeFiles/fusion.dir/src/UniformedField.cc.o
 fusion: CMakeFiles/fusion.dir/src/action.cc.o
+fusion: CMakeFiles/fusion.dir/src/cmfx_magfield.cc.o
 fusion: CMakeFiles/fusion.dir/src/cmfxfield.cc.o
 fusion: CMakeFiles/fusion.dir/src/detector.cc.o
+fusion: CMakeFiles/fusion.dir/src/elefield.cc.o
 fusion: CMakeFiles/fusion.dir/src/event.cc.o
 fusion: CMakeFiles/fusion.dir/src/generator.cc.o
 fusion: CMakeFiles/fusion.dir/src/magfield.cc.o
@@ -358,7 +470,7 @@ fusion: /Users/saranabili/Desktop/jobHunts/Geant4/software/geant4/geant4-v11.3.2
 fusion: /Users/saranabili/Desktop/jobHunts/Geant4/software/geant4/geant4-v11.3.2-install/lib/libG4clhep.dylib
 fusion: /Users/saranabili/Desktop/jobHunts/Geant4/software/geant4/geant4-v11.3.2-install/lib/libG4ptl.3.0.0.dylib
 fusion: CMakeFiles/fusion.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Linking CXX executable fusion"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/saranabili/Desktop/jobHunts/fusion-geant4/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Linking CXX executable fusion"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/fusion.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

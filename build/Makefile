@@ -166,6 +166,54 @@ fusion.cc.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/fusion.cc.s
 .PHONY : fusion.cc.s
 
+src/CMFXCombinedField.o: src/CMFXCombinedField.cc.o
+.PHONY : src/CMFXCombinedField.o
+
+# target to build an object file
+src/CMFXCombinedField.cc.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.o
+.PHONY : src/CMFXCombinedField.cc.o
+
+src/CMFXCombinedField.i: src/CMFXCombinedField.cc.i
+.PHONY : src/CMFXCombinedField.i
+
+# target to preprocess a source file
+src/CMFXCombinedField.cc.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.i
+.PHONY : src/CMFXCombinedField.cc.i
+
+src/CMFXCombinedField.s: src/CMFXCombinedField.cc.s
+.PHONY : src/CMFXCombinedField.s
+
+# target to generate assembly for a file
+src/CMFXCombinedField.cc.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.s
+.PHONY : src/CMFXCombinedField.cc.s
+
+src/CompositeField.o: src/CompositeField.cc.o
+.PHONY : src/CompositeField.o
+
+# target to build an object file
+src/CompositeField.cc.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/CompositeField.cc.o
+.PHONY : src/CompositeField.cc.o
+
+src/CompositeField.i: src/CompositeField.cc.i
+.PHONY : src/CompositeField.i
+
+# target to preprocess a source file
+src/CompositeField.cc.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/CompositeField.cc.i
+.PHONY : src/CompositeField.cc.i
+
+src/CompositeField.s: src/CompositeField.cc.s
+.PHONY : src/CompositeField.s
+
+# target to generate assembly for a file
+src/CompositeField.cc.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/CompositeField.cc.s
+.PHONY : src/CompositeField.cc.s
+
 src/DetectorConstruction.o: src/DetectorConstruction.cc.o
 .PHONY : src/DetectorConstruction.o
 
@@ -189,6 +237,30 @@ src/DetectorConstruction.s: src/DetectorConstruction.cc.s
 src/DetectorConstruction.cc.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/DetectorConstruction.cc.s
 .PHONY : src/DetectorConstruction.cc.s
+
+src/MyField.o: src/MyField.cc.o
+.PHONY : src/MyField.o
+
+# target to build an object file
+src/MyField.cc.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/MyField.cc.o
+.PHONY : src/MyField.cc.o
+
+src/MyField.i: src/MyField.cc.i
+.PHONY : src/MyField.i
+
+# target to preprocess a source file
+src/MyField.cc.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/MyField.cc.i
+.PHONY : src/MyField.cc.i
+
+src/MyField.s: src/MyField.cc.s
+.PHONY : src/MyField.s
+
+# target to generate assembly for a file
+src/MyField.cc.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/MyField.cc.s
+.PHONY : src/MyField.cc.s
 
 src/ScoringSD.o: src/ScoringSD.cc.o
 .PHONY : src/ScoringSD.o
@@ -214,6 +286,54 @@ src/ScoringSD.cc.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/ScoringSD.cc.s
 .PHONY : src/ScoringSD.cc.s
 
+src/TabulatedMagneticField.o: src/TabulatedMagneticField.cc.o
+.PHONY : src/TabulatedMagneticField.o
+
+# target to build an object file
+src/TabulatedMagneticField.cc.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.o
+.PHONY : src/TabulatedMagneticField.cc.o
+
+src/TabulatedMagneticField.i: src/TabulatedMagneticField.cc.i
+.PHONY : src/TabulatedMagneticField.i
+
+# target to preprocess a source file
+src/TabulatedMagneticField.cc.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.i
+.PHONY : src/TabulatedMagneticField.cc.i
+
+src/TabulatedMagneticField.s: src/TabulatedMagneticField.cc.s
+.PHONY : src/TabulatedMagneticField.s
+
+# target to generate assembly for a file
+src/TabulatedMagneticField.cc.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.s
+.PHONY : src/TabulatedMagneticField.cc.s
+
+src/UniformedField.o: src/UniformedField.cc.o
+.PHONY : src/UniformedField.o
+
+# target to build an object file
+src/UniformedField.cc.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/UniformedField.cc.o
+.PHONY : src/UniformedField.cc.o
+
+src/UniformedField.i: src/UniformedField.cc.i
+.PHONY : src/UniformedField.i
+
+# target to preprocess a source file
+src/UniformedField.cc.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/UniformedField.cc.i
+.PHONY : src/UniformedField.cc.i
+
+src/UniformedField.s: src/UniformedField.cc.s
+.PHONY : src/UniformedField.s
+
+# target to generate assembly for a file
+src/UniformedField.cc.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/UniformedField.cc.s
+.PHONY : src/UniformedField.cc.s
+
 src/action.o: src/action.cc.o
 .PHONY : src/action.o
 
@@ -237,6 +357,30 @@ src/action.s: src/action.cc.s
 src/action.cc.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/action.cc.s
 .PHONY : src/action.cc.s
+
+src/cmfx_magfield.o: src/cmfx_magfield.cc.o
+.PHONY : src/cmfx_magfield.o
+
+# target to build an object file
+src/cmfx_magfield.cc.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/cmfx_magfield.cc.o
+.PHONY : src/cmfx_magfield.cc.o
+
+src/cmfx_magfield.i: src/cmfx_magfield.cc.i
+.PHONY : src/cmfx_magfield.i
+
+# target to preprocess a source file
+src/cmfx_magfield.cc.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/cmfx_magfield.cc.i
+.PHONY : src/cmfx_magfield.cc.i
+
+src/cmfx_magfield.s: src/cmfx_magfield.cc.s
+.PHONY : src/cmfx_magfield.s
+
+# target to generate assembly for a file
+src/cmfx_magfield.cc.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/cmfx_magfield.cc.s
+.PHONY : src/cmfx_magfield.cc.s
 
 src/cmfxfield.o: src/cmfxfield.cc.o
 .PHONY : src/cmfxfield.o
@@ -285,6 +429,30 @@ src/detector.s: src/detector.cc.s
 src/detector.cc.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/detector.cc.s
 .PHONY : src/detector.cc.s
+
+src/elefield.o: src/elefield.cc.o
+.PHONY : src/elefield.o
+
+# target to build an object file
+src/elefield.cc.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/elefield.cc.o
+.PHONY : src/elefield.cc.o
+
+src/elefield.i: src/elefield.cc.i
+.PHONY : src/elefield.i
+
+# target to preprocess a source file
+src/elefield.cc.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/elefield.cc.i
+.PHONY : src/elefield.cc.i
+
+src/elefield.s: src/elefield.cc.s
+.PHONY : src/elefield.s
+
+# target to generate assembly for a file
+src/elefield.cc.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fusion.dir/build.make CMakeFiles/fusion.dir/src/elefield.cc.s
+.PHONY : src/elefield.cc.s
 
 src/event.o: src/event.cc.o
 .PHONY : src/event.o
@@ -515,21 +683,42 @@ help:
 	@echo "... fusion.o"
 	@echo "... fusion.i"
 	@echo "... fusion.s"
+	@echo "... src/CMFXCombinedField.o"
+	@echo "... src/CMFXCombinedField.i"
+	@echo "... src/CMFXCombinedField.s"
+	@echo "... src/CompositeField.o"
+	@echo "... src/CompositeField.i"
+	@echo "... src/CompositeField.s"
 	@echo "... src/DetectorConstruction.o"
 	@echo "... src/DetectorConstruction.i"
 	@echo "... src/DetectorConstruction.s"
+	@echo "... src/MyField.o"
+	@echo "... src/MyField.i"
+	@echo "... src/MyField.s"
 	@echo "... src/ScoringSD.o"
 	@echo "... src/ScoringSD.i"
 	@echo "... src/ScoringSD.s"
+	@echo "... src/TabulatedMagneticField.o"
+	@echo "... src/TabulatedMagneticField.i"
+	@echo "... src/TabulatedMagneticField.s"
+	@echo "... src/UniformedField.o"
+	@echo "... src/UniformedField.i"
+	@echo "... src/UniformedField.s"
 	@echo "... src/action.o"
 	@echo "... src/action.i"
 	@echo "... src/action.s"
+	@echo "... src/cmfx_magfield.o"
+	@echo "... src/cmfx_magfield.i"
+	@echo "... src/cmfx_magfield.s"
 	@echo "... src/cmfxfield.o"
 	@echo "... src/cmfxfield.i"
 	@echo "... src/cmfxfield.s"
 	@echo "... src/detector.o"
 	@echo "... src/detector.i"
 	@echo "... src/detector.s"
+	@echo "... src/elefield.o"
+	@echo "... src/elefield.i"
+	@echo "... src/elefield.s"
 	@echo "... src/event.o"
 	@echo "... src/event.i"
 	@echo "... src/event.s"

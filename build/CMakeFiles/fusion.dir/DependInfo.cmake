@@ -9,11 +9,18 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/Users/saranabili/Desktop/jobHunts/fusion-geant4/fusion.cc" "CMakeFiles/fusion.dir/fusion.cc.o" "gcc" "CMakeFiles/fusion.dir/fusion.cc.o.d"
+  "/Users/saranabili/Desktop/jobHunts/fusion-geant4/src/CMFXCombinedField.cc" "CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.o" "gcc" "CMakeFiles/fusion.dir/src/CMFXCombinedField.cc.o.d"
+  "/Users/saranabili/Desktop/jobHunts/fusion-geant4/src/CompositeField.cc" "CMakeFiles/fusion.dir/src/CompositeField.cc.o" "gcc" "CMakeFiles/fusion.dir/src/CompositeField.cc.o.d"
   "/Users/saranabili/Desktop/jobHunts/fusion-geant4/src/DetectorConstruction.cc" "CMakeFiles/fusion.dir/src/DetectorConstruction.cc.o" "gcc" "CMakeFiles/fusion.dir/src/DetectorConstruction.cc.o.d"
+  "/Users/saranabili/Desktop/jobHunts/fusion-geant4/src/MyField.cc" "CMakeFiles/fusion.dir/src/MyField.cc.o" "gcc" "CMakeFiles/fusion.dir/src/MyField.cc.o.d"
   "/Users/saranabili/Desktop/jobHunts/fusion-geant4/src/ScoringSD.cc" "CMakeFiles/fusion.dir/src/ScoringSD.cc.o" "gcc" "CMakeFiles/fusion.dir/src/ScoringSD.cc.o.d"
+  "/Users/saranabili/Desktop/jobHunts/fusion-geant4/src/TabulatedMagneticField.cc" "CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.o" "gcc" "CMakeFiles/fusion.dir/src/TabulatedMagneticField.cc.o.d"
+  "/Users/saranabili/Desktop/jobHunts/fusion-geant4/src/UniformedField.cc" "CMakeFiles/fusion.dir/src/UniformedField.cc.o" "gcc" "CMakeFiles/fusion.dir/src/UniformedField.cc.o.d"
   "/Users/saranabili/Desktop/jobHunts/fusion-geant4/src/action.cc" "CMakeFiles/fusion.dir/src/action.cc.o" "gcc" "CMakeFiles/fusion.dir/src/action.cc.o.d"
+  "/Users/saranabili/Desktop/jobHunts/fusion-geant4/src/cmfx_magfield.cc" "CMakeFiles/fusion.dir/src/cmfx_magfield.cc.o" "gcc" "CMakeFiles/fusion.dir/src/cmfx_magfield.cc.o.d"
   "/Users/saranabili/Desktop/jobHunts/fusion-geant4/src/cmfxfield.cc" "CMakeFiles/fusion.dir/src/cmfxfield.cc.o" "gcc" "CMakeFiles/fusion.dir/src/cmfxfield.cc.o.d"
   "/Users/saranabili/Desktop/jobHunts/fusion-geant4/src/detector.cc" "CMakeFiles/fusion.dir/src/detector.cc.o" "gcc" "CMakeFiles/fusion.dir/src/detector.cc.o.d"
+  "/Users/saranabili/Desktop/jobHunts/fusion-geant4/src/elefield.cc" "CMakeFiles/fusion.dir/src/elefield.cc.o" "gcc" "CMakeFiles/fusion.dir/src/elefield.cc.o.d"
   "/Users/saranabili/Desktop/jobHunts/fusion-geant4/src/event.cc" "CMakeFiles/fusion.dir/src/event.cc.o" "gcc" "CMakeFiles/fusion.dir/src/event.cc.o.d"
   "/Users/saranabili/Desktop/jobHunts/fusion-geant4/src/generator.cc" "CMakeFiles/fusion.dir/src/generator.cc.o" "gcc" "CMakeFiles/fusion.dir/src/generator.cc.o.d"
   "/Users/saranabili/Desktop/jobHunts/fusion-geant4/src/magfield.cc" "CMakeFiles/fusion.dir/src/magfield.cc.o" "gcc" "CMakeFiles/fusion.dir/src/magfield.cc.o.d"

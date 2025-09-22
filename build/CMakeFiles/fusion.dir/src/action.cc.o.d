@@ -1312,9 +1312,16 @@ CMakeFiles/fusion.dir/src/action.cc.o: \
   /Users/saranabili/Desktop/jobHunts/fusion-geant4/include/mirrormagfield.hh \
   /Users/saranabili/Desktop/jobHunts/fusion-geant4/include/cmfxfield.hh \
   /Users/saranabili/Desktop/jobHunts/Geant4/software/geant4/geant4-v11.3.2-install/include/Geant4/G4ElectroMagneticField.hh \
+  /Users/saranabili/Desktop/jobHunts/fusion-geant4/include/elefield.hh \
+  /Users/saranabili/Desktop/jobHunts/Geant4/software/geant4/geant4-v11.3.2-install/include/Geant4/G4ElectricField.hh \
+  /Users/saranabili/Desktop/jobHunts/fusion-geant4/include/cmfx_magfield.hh \
   /Users/saranabili/Desktop/jobHunts/Geant4/software/geant4/geant4-v11.3.2-install/include/Geant4/G4EqMagElectricField.hh \
   /Users/saranabili/Desktop/jobHunts/Geant4/software/geant4/geant4-v11.3.2-install/include/Geant4/G4UniformElectricField.hh \
-  /Users/saranabili/Desktop/jobHunts/Geant4/software/geant4/geant4-v11.3.2-install/include/Geant4/G4ElectricField.hh \
+  /Users/saranabili/Desktop/jobHunts/fusion-geant4/include/TabulatedMagneticField.hh \
+  /Users/saranabili/Desktop/jobHunts/fusion-geant4/include/MyField.hh \
+  /Users/saranabili/Desktop/jobHunts/fusion-geant4/include/CMFXCombinedField.hh \
+  /Users/saranabili/Desktop/jobHunts/fusion-geant4/include/UniformedField.hh \
+  /Users/saranabili/Desktop/jobHunts/fusion-geant4/include/CompositeField.hh \
   /Users/saranabili/Desktop/jobHunts/fusion-geant4/include/event.hh \
   /Users/saranabili/Desktop/jobHunts/Geant4/software/geant4/geant4-v11.3.2-install/include/Geant4/G4UserEventAction.hh \
   /Users/saranabili/Desktop/jobHunts/fusion-geant4/include/stepping.hh \

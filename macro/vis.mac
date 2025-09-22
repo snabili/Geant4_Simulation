@@ -1,4 +1,3 @@
-/run/initialize
 /vis/open OGL
 /vis/viewer/set/viewpointVector 1 1 1
 /vis/drawVolume
@@ -9,3 +8,6 @@
 /vis/scene/endOfEventAction accumulate
 /vis/ogl/set/displayListLimit 5000000
 /vis/scene/add/trajectories
+
+/run/initialize
+/run/beamOn 3

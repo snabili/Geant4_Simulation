@@ -11,19 +11,21 @@ void CompositeField::GetFieldValue(const G4double point[4], G4double* field) con
     G4double x = point[0];
     G4double y = point[1];
     G4double z = point[2];
-    G4double r = std::sqrt(x*x + y*y);
+    G4double r2 = x*x + y*y;
+    G4double r = std::sqrt(r2);
+    G4double zLz = std::pow(z / fLength, 2);
 
     // --- Magnetic Field ---
-    G4double Bz = fB0 * (1.0 + fMirrorRatio * std::pow(z / fLength, 2));
+    G4double Bz = fB0 * (1.0 + fMirrorRatio * zLz);
     G4double Br = - (fB0 * fMirrorRatio / (fLength * fLength)) * r * z;
 
-    G4double Bx = (r > 1.0 * mm) ? Br * x / r : 0.0;
-    G4double By = (r > 1.0 * mm) ? Br * y / r : 0.0;
+    G4double Bx = (r > 19.5 * mm && r < 190.) ? Br * x / r : 0.0;
+    G4double By = (r > 19.5 * mm && r < 190.) ? Br * y / r : 0.0;
 
     // --- Electric Field ---
-    G4double E_mag = (r > 1.0 * mm) ? fE0 * r / fRmax : 0.0;
-    G4double Ex = (r > 1.0 * mm) ? -E_mag * x / r : 0.0;
-    G4double Ey = (r > 1.0 * mm) ? -E_mag * y / r : 0.0;
+    G4double E_mag = (r > 19.5 * mm && r < 190.) ? fE0 * r / fRmax : 0.0;
+    G4double Ex = (r > 19.5 * mm && r < 190.) ? -E_mag * x / r : 0.0;
+    G4double Ey = (r > 19.5 * mm && r < 190.) ? -E_mag * y / r : 0.0;
     G4double Ez = 0.0;
 
     // Assign to field array
@@ -33,5 +35,7 @@ void CompositeField::GetFieldValue(const G4double point[4], G4double* field) con
     field[3] = Ex;
     field[4] = Ey;
     field[5] = Ez;
+
+    //G4cout << "magfield: " << Bx <<", "<< By<< ", "<< Bz << ", elefield: " << Ex <<", "<< Ey << ", "<<Ez << ", z = " << z << G4endl;
 }
 

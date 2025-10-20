@@ -19,9 +19,9 @@ G4ThreeVector RandomPositionInPlasma()
     const G4double pi = 3.141592653589793;
     
     // Define fusion ring parameters
-    G4double innerRadius = 18.5 * cm;
-    G4double outerRadius = 21.5 * cm;
-    G4double length = 1.5 * cm; // axial extent along z
+    G4double innerRadius = 12.5 * cm;
+    G4double outerRadius = 17.5 * cm;
+    G4double length = 3.0 * cm; // axial extent along z
 
 
     // Sample radius uniformly in area (not linearly)
@@ -52,7 +52,7 @@ void MyPrimaryGenerator::GeneratePrimaries(G4Event* anEvent)
     G4ParticleDefinition* deuteron = G4IonTable::GetIonTable()->GetIon(1, 2, 0.0);
     G4ParticleDefinition* triton   = G4IonTable::GetIonTable()->GetIon(1, 3, 0.0);
 
-    for (int i = 0; i < 5; ++i) {
+    for (int i = 0; i < 10; ++i) {
         // randomize position and direction of D & D
         G4ThreeVector position = RandomPositionInPlasma();
         G4ThreeVector dir1 = RandomDirection();
@@ -61,14 +61,14 @@ void MyPrimaryGenerator::GeneratePrimaries(G4Event* anEvent)
         fParticleGun->SetParticleDefinition(deuteron);
         fParticleGun->SetParticlePosition(position);
         fParticleGun->SetParticleMomentumDirection(dir1);
-        fParticleGun->SetParticleEnergy(2 * keV); // original value was 10 keV
+        fParticleGun->SetParticleEnergy(1. * keV);
         fParticleGun->GeneratePrimaryVertex(anEvent);
 
         // Inject 2nd deuteron
-        fParticleGun->SetParticleDefinition(deuteron); // original value was triton
+        fParticleGun->SetParticleDefinition(deuteron); 
         fParticleGun->SetParticlePosition(position);
         fParticleGun->SetParticleMomentumDirection(dir2);
-        fParticleGun->SetParticleEnergy(2 * keV); // original value was 10 keV
+        fParticleGun->SetParticleEnergy(1. * keV); 
         fParticleGun->GeneratePrimaryVertex(anEvent);
     }
 }

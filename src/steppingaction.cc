@@ -14,11 +14,10 @@ void MySteppingAction::GenerateFusionProducts(const G4ThreeVector& pos, const G4
     G4ParticleDefinition* product1 = G4ParticleTable::GetParticleTable()->FindParticle(name1);
     G4ParticleDefinition* product2 = G4ParticleTable::GetParticleTable()->FindParticle(name2);
 
-    G4cout << "name1: " << name1 << ", particleID: " << product1->GetPDGEncoding() << G4endl;
-    G4cout << "name2: " << name2 << ", particleID: " << product2->GetPDGEncoding() << G4endl;
+    //G4cout << "name1: " << name1 << ", particleID: " << product1->GetPDGEncoding() << G4endl;
+    //G4cout << "name2: " << name2 << ", particleID: " << product2->GetPDGEncoding() << G4endl;
     //G4cout << "particle1ID: " << product1->GetPDGEncoding() << ", name2: " << product2->GetPDGEncoding() << G4endl;
 
-    //G4ThreeVector dir = RandomDirection(); // need to define this too (??)
     G4ThreeVector dir = G4RandomDirection();
     G4double energy1 = (name1 == "He3") ? 0.87 * MeV : 1.01 * MeV;
     G4double energy2 = (name2 == "neutron") ? 2.45 * MeV : 3.02 * MeV;
@@ -65,12 +64,22 @@ void MySteppingAction::UserSteppingAction(const G4Step* step)
     fEventAction->AddEdep(edep);
 
     // Neutron scoring
-    if (track->GetDefinition() == G4ParticleTable::GetParticleTable()->FindParticle("neutron") &&
-        volume == fScoringVolume)
+    if (track->GetDefinition() == G4ParticleTable::GetParticleTable()->FindParticle("neutron") && // volume == fScoringVolume)
+        track->GetVolume()->GetLogicalVolume() == fScoringVolume)
     {
         G4double neutronEnergy = track->GetKineticEnergy();
         fEventAction->AddNeutronEnergy(neutronEnergy);
+        G4ThreeVector pos = track->GetPosition();
+        fEventAction->AddNeutronHit(pos);
+
     }
+
+    /*if (track->GetDefinition() == G4Neutron::Definition()) {
+    	G4double energy = track->GetKineticEnergy();
+
+    	auto* eventAction = static_cast<MyEventAction*>(G4EventManager::GetEventManager()->GetUserEventAction());
+	eventAction->AddNeutronEnergy(energy);
+    }*/
 
     if (track->GetDefinition()->GetParticleName() == "deuteron"){
         // G4cout << "Killing track ID: " << track->GetTrackID() << " (" << name << ")" << G4endl;
@@ -82,11 +91,11 @@ void MySteppingAction::UserSteppingAction(const G4Step* step)
         if (volumeName == "FusionZone") {
             if (G4UniformRand() < 0.5) {
                 // D + D → He-3 + n
-                G4cout << "He3 and neuteron production " << G4endl;
+                //G4cout << "He3 and neuteron production " << G4endl;
                 GenerateFusionProducts(track->GetPosition(), "He3", "neutron", step);
             } else {
                 // D + D → T + p
-                G4cout << "triton and proton production " << G4endl;
+                //G4cout << "triton and proton production " << G4endl;
                 GenerateFusionProducts(track->GetPosition(), "triton", "proton", step);
             }
             //track->SetTrackStatus(fStopAndKill); // remove original deuteron

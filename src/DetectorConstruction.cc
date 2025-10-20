@@ -5,7 +5,7 @@ MyDetectorConstruction::MyDetectorConstruction()
 {
     fMessenger = new G4GenericMessenger(this, "/detector/", "Detector Construction");
 
-	world_size = 2.0 * m;
+	world_size = 2.2 * m;
     chamber_radius = 0.7 * m;
     chamber_length = 2.0 * m;
     coil_thickness = 5.0 * cm;
@@ -22,8 +22,7 @@ MyDetectorConstruction::MyDetectorConstruction()
     limiterLength = 3.0 * cm; // is this correct ???
     limiterRadius = 42.0 / 2 * cm;
     limiterthickness = 1.0 * cm; // is this correct??
-    limiterDistance = 29.75 * cm;
-	
+    limiterDistance = 29.75 * cm;	
 	DefineMaterials();
 }
 
@@ -77,17 +76,6 @@ G4VPhysicalVolume* MyDetectorConstruction::Construct() {
     new G4PVPlacement(0, G4ThreeVector(0, 0, limiterDistance / 2), logiclimiter, "LimiterRight", logicWorld, false, 1);
     logiclimiter->SetVisAttributes(limiterVisAtt);
 
-
-    // Scoring tube
-    G4VisAttributes* foilVisAtt = new G4VisAttributes(G4Colour(0.0, 1.0, 0.0, 0.3));
-    foilVisAtt->SetForceWireframe(false); // Explicitly disable wireframe
-    foilVisAtt->SetForceSolid(true);
-    solidFoil = new G4Tubs("Foil", chamber_radius - foil_thickness, chamber_radius, chamber_length / 2, 0., 360. * deg);
-    logicFoil = new G4LogicalVolume(solidFoil, aluminum, "logicFoil");
-    new G4PVPlacement(0, G4ThreeVector(0, 0, 0), logicFoil, "Foil", logicWorld, false, 0);
-    logicFoil->SetVisAttributes(foilVisAtt);
-    fScoringVolume = logicFoil;
-
     // Fusion Zone
     G4VisAttributes* fusionVisAtt = new G4VisAttributes(G4Colour::Green());
     fusionVisAtt->SetForceWireframe(false); // Explicitly disable wireframe
@@ -104,70 +92,81 @@ G4VPhysicalVolume* MyDetectorConstruction::Construct() {
     coreZoneSolid = new G4Tubs("CoreZone", 0, coreRadius/2, chamber_length / 2, 0., 360. * deg);
     coreZoneLogic = new G4LogicalVolume(coreZoneSolid, steel, "CoreZone");
     new G4PVPlacement(0, G4ThreeVector(), coreZoneLogic, "CoreZone", logicWorld, false, 0);
-    coreZoneLogic->SetVisAttributes(foilVisAtt);
-    G4cout<<"done with geometry"<<G4endl;
+    coreZoneLogic->SetVisAttributes(coreVisAtt);
 
+    // --- Box dimensions and placement parameters ---
+    G4double half_x = 2.0 * cm / 2.0;    // 1.0 cm (thickness facing the center)
+    G4double half_y = 28.0 * cm / 2.0;   // 14.0 cm (long dimension, assumed along Z)
+    G4double half_z = 50.0 * cm / 2.0;   // 10.0 cm (height)
 
-    // // Scoring boxes
-    // G4Box* scoringBox = new G4Box("ScoringVolume", 1*cm, 100*cm, 100*cm);
-    // G4LogicalVolume* scoringLogic  = new G4LogicalVolume(scoringBox, vacuum, "ScoringLogic");
-    // new G4PVPlacement(0, G4ThreeVector(chamber_radius - 5 * cm, 0, 0), scoringLogic, "ScoringVolumeRight", logicWorld, false, 0);
-    // new G4PVPlacement(0, G4ThreeVector(-chamber_radius + 5 * cm, 0, 0),scoringLogic, "ScoringVolumeLeft", logicWorld, false, 1);
-    // fScoringVolume = scoringLogic;
+    G4double chamberRadius = 70.0 * cm;  // Radius of the chamber
+    G4int numberOfBoxes = 16;
+    G4double totalAngle = 360.0 * deg;
+    G4double dAngle = totalAngle / numberOfBoxes;
+
+    // The center of the box should be placed at Radius + half_x (thickness)
+    G4double placementRadius = chamberRadius + half_x; 
+
+    // --- Define the G4Box Solid and Logical Volume (only once) ---
+    G4Box* solidBox = new G4Box("BoxSolid", half_x, half_y, half_z);
     
-    //fFusionVolume = logicChamber;
-    fFusionVolume = fusionZoneLogic;
+    // Scoring box is defined such that its X-axis is its thinnest dimension (2 cm)
+    // and its Y-axis is its intermediate dimension (28 cm).
+    // The Z-axis is its variate dimension (from 10 to 50 cm).
+    // Place the box such that its X-axis points radially outward from the center.
 
+    scoringLogic = new G4LogicalVolume(
+        solidBox,
+        vacuum,
+        "scoringLogic"
+    );
+
+    // --- Loop for Placement ---
+    for (G4int i = 0; i < numberOfBoxes; ++i)
+    {
+        G4double angle = i * dAngle;
+
+        // 1. Calculate the rotation for the box.
+        // The rotation is applied to the box's *local* coordinate system.
+        // Box's local X-axis is 2 cm thickness to point away from the center. 
+        // The angle is relative w.r.t worldvolume X-axis.
+        
+
+        G4RotationMatrix rotMatrix;
+        // Rotate around the World's Z-axis (assumed perp. to the ring plane)
+        // by the placement angle.
+        rotMatrix.rotateZ(angle);
+
+        // 2. Calculate the translation vector.
+        // The center of the box is at (R * cos(angle), R * sin(angle), 0) in the world volume.
+        G4double xPos = placementRadius * std::cos(angle);
+        G4double yPos = placementRadius * std::sin(angle);
+        G4double zPos = 0.0 * cm; // Centered vertically (in Z) in the world volume
+
+        G4ThreeVector position(xPos, yPos, zPos);
+
+        // 3. Combine rotation and translation into a single transform.
+        // This is often cleaner for complex rotations/translations.
+        G4Transform3D transform(rotMatrix, position);
+
+        // 4. Placing the physical volume.
+        // Use a new unique name and copy number for each placement.
+        new G4PVPlacement(
+            transform,             // Rotation and translation
+            scoringLogic,              // Logical volume to be placed
+            "BoxPhysical_" + std::to_string(i), // Name of the physical volume
+            logicWorld,           // Mother logical volume
+            false,                 // No boolean operation
+            i,                     // Copy number (unique identifier for this box)
+            true                   // Check for overlaps (highly recommended)
+        );
+    }
+    fScoringVolume = scoringLogic;
+    G4cout<<"done with geometry"<<G4endl;
+    fFusionVolume = fusionZoneLogic;
+    G4cout << "scoringLogic created: " << scoringLogic << G4endl;
     return physWorld;
 }
-
-// void MyDetectorConstruction::ConstructSDandField()
-// {
-//     // Create the magnetic field from the tabulated data file
-//     G4String fieldMapFile = "cmfx_field_map_mm.txt";
-//     G4MagneticField* myField = new MyField(fieldMapFile);
-
-//     // G4ThreeVector uniformB(0.0, 0.0, 0.3);
-//     // G4MagneticField* myField = new UniformedField(uniformB);
-
-//     // Get the global field manager and set the field
-//     G4FieldManager* fieldManager = G4TransportationManager::GetTransportationManager()->GetFieldManager();
-//     fieldManager->SetDetectorField(myField);
-//     // Create a chord finder to optimize tracking in the field
-//     fieldManager->CreateChordFinder(myField);
-//     fieldManager->SetDeltaOneStep(1e1 * mm);
-//     fieldManager->SetDeltaIntersection(1e1 * mm); // effective in reducing time to visualize; tried 1e-2
-//     fieldManager->GetChordFinder()->SetDeltaChord(1e1 * mm);
-//     // limit step size in sensitive volume
-//     G4UserLimits* limits = new G4UserLimits(1.1 * mm);
-//     logicChamber->SetUserLimits(limits);
-//     logicChamber->SetFieldManager(fieldManager, true);
-// }
-
-
-// void MyDetectorConstruction::ConstructSDandField()
-// {
-//     G4String fieldMapFile = "cmfx_field_map_mm.txt";
-//     G4MagneticField* myMagneticField = new MyField(fieldMapFile);
-//     G4double E_max = 0.00001 * volt / m; // 4.54 * kilovolt / cm;
-//     G4double r_max = 190.0 * mm;
-//     auto* combinedField = new CMFXCombinedField(myMagneticField, E_max, r_max);
-//     auto* equation = new G4EqMagElectricField(combinedField);
-//     auto* stepper = new G4ClassicalRK4(equation);
-//     G4double minStep = 0.01 * mm;
-//     auto* driver = new G4MagInt_Driver(minStep, stepper, stepper->IntegratorOrder());
-//     auto* chordFinder = new G4ChordFinder(driver);
-//     auto* fieldManager = G4TransportationManager::GetTransportationManager()->GetFieldManager();
-//     fieldManager->SetDetectorField(combinedField);
-//     fieldManager->SetChordFinder(chordFinder);
-//     chordFinder->SetDeltaChord(minStep);
-//     fieldManager->SetDeltaOneStep(1e-0 * mm);
-//     fieldManager->SetDeltaIntersection(1e-0 * mm);
-//     G4UserLimits* limits = new G4UserLimits(10. * mm);
-//     logicChamber->SetUserLimits(limits);
-//     logicChamber->SetFieldManager(fieldManager, true);
-// }
-
 
 void MyDetectorConstruction::ConstructSDandField()
 {
@@ -206,20 +205,9 @@ void MyDetectorConstruction::ConstructSDandField()
     G4TransportationManager::GetTransportationManager()->SetFieldManager(fieldManager);
 
     G4cout << "CompositeField with E and B applied successfully" << G4endl;
+    G4cout << "scoringLogic created: " << scoringLogic << G4endl;
+
+    auto* neutronSD = new NeutronSD("NeutronSD");
+    G4SDManager::GetSDMpointer()->AddNewDetector(neutronSD);
+    scoringLogic->SetSensitiveDetector(neutronSD);  // Replace with target volume
 }
-
-
-// void MyDetectorConstruction::ConstructSDandField() {
-//     G4double B0 = 0.3 * tesla;
-//     G4double mirror_ratio = 9.0;
-//     G4double L = 1000.0 * mm;
-
-//     magField = new MirrorMagneticField(B0, mirror_ratio, L);
-//     G4FieldManager* fieldManager = G4TransportationManager::GetTransportationManager()->GetFieldManager();
-//     //auto fieldManager = new G4FieldManager();
-//     fieldManager->SetDetectorField(magField);
-//     fieldManager->CreateChordFinder(magField);
-//     G4cout << " SetDetectorField + CreateChordFinder: " << G4endl;
-//     G4TransportationManager::GetTransportationManager()->SetFieldManager(fieldManager);
-//     logicChamber->SetFieldManager(fieldManager, true);
-// }

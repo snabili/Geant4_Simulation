@@ -6,7 +6,7 @@ MyDetectorConstruction::MyDetectorConstruction()
     fMessenger = new G4GenericMessenger(this, "/detector/", "Detector Construction");
 
 	world_size = 2.2 * m;
-    chamber_radius = 0.7 * m;
+    chamber_diameter = 0.7 * m;
     chamber_length = 2.0 * m;
     coil_thickness = 5.0 * cm;
     foil_thickness = 7 *cm;
@@ -48,7 +48,7 @@ G4VPhysicalVolume* MyDetectorConstruction::Construct() {
     G4VisAttributes* cylinderVisAtt = new G4VisAttributes(G4Colour(1.0, 0.0, 0.0, 0.1));
     cylinderVisAtt->SetForceWireframe(false); // Explicitly disable wireframe
     cylinderVisAtt->SetForceSolid(true);
-    solidChamber = new G4Tubs("Chamber", 0, chamber_radius, chamber_length / 2, 0., 360. * deg);
+    solidChamber = new G4Tubs("Chamber", 0, chamber_diameter/2, chamber_length / 2, 0., 360. * deg);
     logicChamber = new G4LogicalVolume(solidChamber, vacuum, "Chamber");                                                                                                                                
     new G4PVPlacement(0, G4ThreeVector(), logicChamber, "Chamber", logicWorld, false, 0);
     //logicChamber->SetVisAttributes(cylinderVisAtt);
@@ -58,7 +58,7 @@ G4VPhysicalVolume* MyDetectorConstruction::Construct() {
     G4VisAttributes* coilVisAtt = new G4VisAttributes(G4Colour::White());
     coilVisAtt->SetForceWireframe(false); // Explicitly disable wireframe
     coilVisAtt->SetForceSolid(true);   
-    solidCoil = new G4Tubs("Coil", chamber_radius, chamber_radius + coil_thickness, coil_thickness / 2, 0., 360. * deg);
+    solidCoil = new G4Tubs("Coil", chamber_diameter/2, chamber_diameter/2 + coil_thickness, coil_thickness / 2, 0., 360. * deg);
     logicCoil = new G4LogicalVolume(solidCoil, steel, "Coil");
     // Place coils at both ends
     new G4PVPlacement(0, G4ThreeVector(0, 0, chamber_length / 2 + coil_thickness / 2), logicCoil, "Coil1", logicWorld, false, 0);

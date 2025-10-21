@@ -99,7 +99,7 @@ G4VPhysicalVolume* MyDetectorConstruction::Construct() {
     G4double half_y = 28.0 * cm / 2.0;   // 14.0 cm (long dimension, assumed along Z)
     G4double half_z = 50.0 * cm / 2.0;   // 10.0 cm (height)
 
-    G4double chamberRadius = 70.0 * cm;  // Radius of the chamber
+    G4double chamberRadius = 70.0 / 2 * cm;  // Radius of the chamber
     G4int numberOfBoxes = 16;
     G4double totalAngle = 360.0 * deg;
     G4double dAngle = totalAngle / numberOfBoxes;

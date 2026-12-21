@@ -1,4 +1,6 @@
-Geant4 simulation of centrifuge mirrot fusion experiment (CMFX)
+Geant4 simulation of Centrifugal Mirror Fusion eXperiment [CMFX](https://ireap.umd.edu/research/centrifugal-mirror-fusion-experiment) at UMD.
+
+<img src="plots/eventdisplay/event_display_3D.png" width="500">
 
 # General Information
 General idea of this simulation is explained in CMFX.pdf
@@ -16,6 +18,7 @@ The repository structure is structured as:
 │   ├── cmake_install.cmake
 │   ├── CMakeCache.txt
 │   ├── CMakeFiles
+│   ├── cmfx_field_map_mm.txt
 │   ├── fusion
 │   └── Makefile
 ├── CMakeLists.txt
@@ -85,11 +88,11 @@ cmake
 ```
 
 To compile the area do: ```make -jN``` based on the number of cores ```N=2 to 4```
+
 ### Event Display
 To run the code interactively and make the event display in ```build``` directory run ```./fusion```. This is not ideal for large number of events, but is useful to make visualization. The visualization setup ran 3 events. 
 
 An event display example for 100 Deuterium-Deuterium with ONLY Axial MAGNETIC FIELD:
-
 
 <img src="plots/eventdisplay/DD10Evt100Int_MagAxialRadial_3Dview.png" width="500">
 
